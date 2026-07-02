@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiAutomation | Your Automation Specialist</title>
+<meta name="description" content="WiAutomation: ricambi, assistenza e consulenza per l'automazione industriale e navale. Oltre 100 brand leader, 12 mesi di garanzia, assistenza in tutto il mondo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230A0E14%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%2300E5C7%22 text-anchor=%22middle%22>W</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0A0E14',
+          navy: '#0F1721',
+          navy2: '#141F2C',
+          teal: '#00E5C7',
+          tealdim: '#00A99D',
+          mist: '#F5F7FA',
+          fog: '#F2F4F7',
+          grey: '#9BA3AF',
+          greydark: '#5B6472',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+        },
+        letterSpacing: {
+          tightest2: '-0.04em',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background:#0A0E14; }
+  h1,h2,h3,.font-display { font-family: 'Space Grotesk', sans-serif; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .marquee-track { animation: none !important; }
+  }
+
+  .marquee-track { animation: marquee 34s linear infinite; }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .hero-gradient {
+    background: linear-gradient(180deg, rgba(10,14,20,.55) 0%, rgba(10,14,20,.35) 35%, rgba(10,14,20,.85) 78%, #0A0E14 100%);
+  }
+
+  .card-glow { transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease, border-color .5s ease; }
+  .card-glow:hover { transform: translateY(-6px); box-shadow: 0 24px 60px -20px rgba(0,229,199,.25); border-color: rgba(0,229,199,.4); }
+
+  .btn-primary { background:#00E5C7; color:#0A0E14; }
+  .btn-primary:hover { background:#5CF3DE; }
+
+  .btn-outline { border:1px solid rgba(245,247,250,.35); color:#F5F7FA; }
+  .btn-outline:hover { border-color:#00E5C7; color:#00E5C7; }
+
+  header.solid { background: rgba(10,14,20,.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.06); }
+
+  .stat-num { font-variant-numeric: tabular-nums; }
+
+  .noise-line { background: linear-gradient(90deg, transparent, rgba(0,229,199,.6), transparent); height:1px; }
+
+  ::selection { background:#00E5C7; color:#0A0E14; }
+
+  .grain-card { background: radial-gradient(120% 120% at 0% 0%, rgba(0,229,199,.08) 0%, rgba(10,14,20,0) 55%), #0F1721; }
+
+  .slot { transition:.2s ease; }
+  .slot:hover { border-color:#00E5C7; color:#00E5C7; }
+
+  .page { display: block; }
+  .page.hidden { display: none; }
+</style>
+</head>
+<body class="bg-ink text-mist antialiased">
+
+<!-- ======================= PAGE: HOME ======================= -->
+<div id="page-home" class="page">
+
+<!-- HEADER -->
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 shrink-0" aria-label="WiAutomation Home">
+        <span class="font-display font-bold text-2xl tracking-tightest2">wi<span class="text-teal">.</span></span>
+        <span class="hidden sm:block text-[10px] tracking-[0.25em] text-grey uppercase pt-1">Automation</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-9 text-sm text-mist/85 font-medium">
+        <a href="#azienda" class="hover:text-teal transition-colors">Chi siamo</a>
+        <a href="#soluzioni" class="hover:text-teal transition-colors">Cosa facciamo</a>
+        <a href="#settori" class="hover:text-teal transition-colors">Settori</a>
+        <a href="#qualita" class="hover:text-teal transition-colors">Garanzia &amp; Qualità</a>
+        <a href="#contatti" class="hover:text-teal transition-colors">Contatti</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-5">
+        <a href="tel:+390287189214" class="text-sm text-mist/80 hover:text-teal transition-colors">+39 02 8718 9214</a>
+        <a href="#area-riservata" class="text-sm text-mist/80 hover:text-teal transition-colors flex items-center gap-1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          Area Riservata
+        </a>
+        <a href="#prenotazioni" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">Prenota una consulenza</a>
+      </div>
+
+      <button id="menu-btn" class="lg:hidden text-mist" aria-label="Apri menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden bg-navy border-t border-white/10 px-6 py-6 space-y-5 text-mist">
+    <a href="#azienda" class="block text-lg">Chi siamo</a>
+    <a href="#soluzioni" class="block text-lg">Cosa facciamo</a>
+    <a href="#settori" class="block text-lg">Settori</a>
+    <a href="#qualita" class="block text-lg">Garanzia &amp; Qualità</a>
+    <a href="#contatti" class="block text-lg">Contatti</a>
+    <a href="#area-riservata" class="block text-lg text-teal">Area Riservata</a>
+    <a href="#prenotazioni" class="btn-primary block text-center rounded-full py-3 font-semibold mt-4">Prenota una consulenza</a>
+    <a href="tel:+390287189214" class="block text-sm text-grey pt-2">+39 02 8718 9214</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
+  <img src="https://pikaso.cdnpk.net/private/production/4766798830/render.jpg?token=exp=1783296000~hmac=95bf5435bbb62661047eeeabeb4c991dedd36071c52903e69284c5ea66e1bc94"
+       alt="Automazione industriale WiAutomation" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <div class="relative h-full max-w-[1440px] mx-auto px-6 lg:px-10 flex flex-col justify-end pb-24 lg:pb-28">
+    <p class="reveal text-teal text-xs lg:text-sm tracking-[0.3em] uppercase font-semibold mb-5">Your Automation Specialist</p>
+    <h1 class="reveal font-display font-bold text-[13vw] leading-[0.95] lg:text-[6.2vw] lg:leading-[0.92] tracking-tightest2 max-w-5xl">
+      L'automazione<br>alla velocità <span class="text-teal">giusta.</span>
+    </h1>
+    <p class="reveal text-mist/75 text-base lg:text-lg max-w-xl mt-7 leading-relaxed">
+      Ricambi, assistenza e consulenza tecnica per l'automazione industriale e navale.
+      Un unico partner, oltre 100 brand leader mondiali, ovunque tu operi.
+    </p>
+
+    <div class="reveal flex flex-wrap items-center gap-4 mt-9">
+      <a href="#prenotazioni" class="btn-primary font-semibold px-7 py-3.5 rounded-full transition-colors">Richiedi una consulenza</a>
+      <a href="#settori" class="btn-outline font-semibold px-7 py-3.5 rounded-full transition-colors">Scopri i settori serviti</a>
+    </div>
+
+    <div class="reveal grid grid-cols-2 sm:grid-cols-4 gap-6 lg:gap-10 mt-16 max-w-3xl border-t border-white/10 pt-7">
+      <div>
+        <p class="font-display font-bold text-2xl lg:text-3xl">+1M</p>
+        <p class="text-xs text-grey mt-1">prodotti gestiti</p>
+      </div>
+      <div>
+        <p class="font-display font-bold text-2xl lg:text-3xl">12 mesi</p>
+        <p class="text-xs text-grey mt-1">di garanzia</p>
+      </div>
+      <div>
+        <p class="font-display font-bold text-2xl lg:text-3xl">100+</p>
+        <p class="text-xs text-grey mt-1">brand leader</p>
+      </div>
+      <div>
+        <p class="font-display font-bold text-2xl lg:text-3xl">4,9<span class="text-teal">★</span></p>
+        <p class="text-xs text-grey mt-1">recensioni</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-grey/70 animate-bounce hidden lg:block">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>
+  </div>
+</section>
+
+<!-- TRITTICO SEGMENTAZIONE -->
+<section id="soluzioni" class="bg-ink py-24 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+      <h2 class="font-display font-bold text-4xl lg:text-5xl tracking-tightest2 max-w-xl">Tre modi per lavorare con noi.</h2>
+      <p class="text-grey max-w-md">Qualunque sia la tua esigenza, un solo interlocutore per ricambi, assistenza e progettazione.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <a href="#" class="reveal card-glow group grain-card border border-white/8 rounded-2xl p-8 flex flex-col justify-between min-h-[340px]">
+        <div>
+          <span class="text-teal text-xs tracking-widest uppercase font-semibold">01</span>
+          <svg class="mt-6" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00E5C7" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2">Ricambi &amp; Componenti</h3>
+          <p class="text-grey text-sm leading-relaxed mb-5">Oltre un milione di componenti gestiti tra i marchi leader mondiali dell'automazione, con consegna rapida ovunque.</p>
+          <span class="text-sm text-mist/80 group-hover:text-teal inline-flex items-center gap-1.5 transition-colors">Esplora il catalogo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a href="#prenotazioni" class="reveal card-glow group grain-card border border-white/8 rounded-2xl p-8 flex flex-col justify-between min-h-[340px]">
+        <div>
+          <span class="text-teal text-xs tracking-widest uppercase font-semibold">02</span>
+          <svg class="mt-6" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00E5C7" stroke-width="1.5"><path d="M14.7 6.3a4 4 0 015 5L11 20l-6 1 1-6z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2">Assistenza &amp; Riparazione</h3>
+          <p class="text-grey text-sm leading-relaxed mb-5">Riparazione professionale di componenti difettosi e supporto tecnico dedicato, con appuntamento su misura.</p>
+          <span class="text-sm text-mist/80 group-hover:text-teal inline-flex items-center gap-1.5 transition-colors">Prenota assistenza <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+
+      <a href="#area-riservata" class="reveal card-glow group grain-card border border-white/8 rounded-2xl p-8 flex flex-col justify-between min-h-[340px]">
+        <div>
+          <span class="text-teal text-xs tracking-widest uppercase font-semibold">03</span>
+          <svg class="mt-6" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#00E5C7" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-semibold mb-2">Consulenza &amp; Area Cliente</h3>
+          <p class="text-grey text-sm leading-relaxed mb-5">Accedi alla tua area riservata per storico ordini, documentazione tecnica e assistenza dedicata al tuo account.</p>
+          <span class="text-sm text-mist/80 group-hover:text-teal inline-flex items-center gap-1.5 transition-colors">Vai all'area riservata <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND MARQUEE -->
+<section class="bg-ink border-y border-white/8 py-14 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 mb-8 flex items-center justify-between">
+    <p class="reveal text-xs tracking-[0.25em] uppercase text-grey">Oltre 100 brand leader mondiali</p>
+    <a href="#" class="reveal text-xs tracking-[0.25em] uppercase text-teal hover:text-mist transition-colors hidden sm:block">Vedi tutti i brand →</a>
+  </div>
+  <div class="relative">
+    <div class="flex marquee-track w-max gap-16 text-2xl lg:text-3xl font-display font-semibold text-mist/40">
+      <div class="flex gap-16 shrink-0">
+        <span>ABB</span><span>Siemens</span><span>Schneider Electric</span><span>Festo</span><span>Beckhoff</span>
+        <span>Omron</span><span>Phoenix Contact</span><span>SEW Eurodrive</span><span>Sick</span><span>Danfoss</span>
+        <span>Eaton</span><span>Endress+Hauser</span><span>Honeywell</span><span>Lenze</span><span>Mean Well</span>
+      </div>
+      <div class="flex gap-16 shrink-0" aria-hidden="true">
+        <span>ABB</span><span>Siemens</span><span>Schneider Electric</span><span>Festo</span><span>Beckhoff</span>
+        <span>Omron</span><span>Phoenix Contact</span><span>SEW Eurodrive</span><span>Sick</span><span>Danfoss</span>
+        <span>Eaton</span><span>Endress+Hauser</span><span>Honeywell</span><span>Lenze</span><span>Mean Well</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISTITUZIONALE / SOCIAL PROOF -->
+<section id="azienda" class="relative py-28 lg:py-36 overflow-hidden">
+  <img src="https://pikaso.cdnpk.net/private/production/4766800959/render.jpg?token=exp=1783296000~hmac=a7917fc0c93051b07e6bf71ebb587fdeea2ae6a3315778aa1a4b6f41c3cdb42b"
+       alt="Facility logistica WiAutomation" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+  <div class="absolute inset-0 bg-ink/85"></div>
+
+  <div class="relative max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+      <div class="reveal">
+        <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Chi siamo</span>
+        <h2 class="font-display font-bold text-4xl lg:text-5xl tracking-tightest2 mt-5 leading-[1.05]">
+          Da anni al fianco dell'industria italiana.
+        </h2>
+        <p class="text-mist/75 leading-relaxed mt-6 max-w-lg">
+          WiAutomation fornisce componenti, ricambi e servizi per l'automazione industriale e navale.
+          Lavoriamo ogni giorno con aziende manifatturiere, impiantisti ed elettrotecnici che ci scelgono
+          per affidabilità, competenza tecnica e rapidità di risposta — anche con una semplice telefonata.
+        </p>
+        <a href="#contatti" class="inline-flex items-center gap-2 mt-8 text-teal font-semibold text-sm hover:gap-3 transition-all">
+          Parla con un nostro specialista
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal grid grid-cols-2 gap-6 lg:gap-8">
+        <div class="grain-card border border-white/8 rounded-2xl p-7">
+          <p class="stat-num font-display font-bold text-4xl text-teal">+1.000.000</p>
+          <p class="text-grey text-sm mt-2">Prodotti gestiti a catalogo</p>
+        </div>
+        <div class="grain-card border border-white/8 rounded-2xl p-7">
+          <p class="stat-num font-display font-bold text-4xl text-teal">100+</p>
+          <p class="text-grey text-sm mt-2">Brand leader distribuiti</p>
+        </div>
+        <div class="grain-card border border-white/8 rounded-2xl p-7">
+          <p class="stat-num font-display font-bold text-4xl text-teal">12 mesi</p>
+          <p class="text-grey text-sm mt-2">Garanzia su tutti i prodotti</p>
+        </div>
+        <div class="grain-card border border-white/8 rounded-2xl p-7">
+          <p class="stat-num font-display font-bold text-4xl text-teal">4,9<span class="text-xl">★</span></p>
+          <p class="text-grey text-sm mt-2">Recensioni clienti positive</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITA / GARANZIA -->
+<section id="qualita" class="bg-fog text-ink py-24 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="reveal max-w-xl mb-14">
+      <span class="text-tealdim text-xs tracking-[0.3em] uppercase font-semibold">Qualità &amp; Garanzia</span>
+      <h2 class="font-display font-bold text-4xl lg:text-5xl tracking-tightest2 mt-5">Trasparenza, in ogni fase.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal bg-white border border-black/5 rounded-2xl p-7 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3 class="font-display font-semibold text-lg mt-5 mb-2">Garanzia 12 mesi</h3>
+        <p class="text-greydark text-sm leading-relaxed">Su tutti i prodotti venduti, senza eccezioni.</p>
+      </div>
+      <div class="reveal bg-white border border-black/5 rounded-2xl p-7 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+        <h3 class="font-display font-semibold text-lg mt-5 mb-2">Pagamenti sicuri</h3>
+        <p class="text-greydark text-sm leading-relaxed">Metodi di acquisto tracciati e protetti per aziende.</p>
+      </div>
+      <div class="reveal bg-white border border-black/5 rounded-2xl p-7 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.6"><path d="M21 12a9 9 0 11-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        <h3 class="font-display font-semibold text-lg mt-5 mb-2">Resi e rimborsi</h3>
+        <p class="text-greydark text-sm leading-relaxed">Procedure chiare, senza sorprese, per la tua azienda.</p>
+      </div>
+      <div class="reveal bg-white border border-black/5 rounded-2xl p-7 shadow-sm">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00A99D" stroke-width="1.6"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        <h3 class="font-display font-semibold text-lg mt-5 mb-2">Riparazione professionale</h3>
+        <p class="text-greydark text-sm leading-relaxed">Ripariamo componenti difettosi con tecnici qualificati.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTORI SERVITI -->
+<section id="settori" class="bg-ink py-24 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+      <h2 class="font-display font-bold text-4xl lg:text-5xl tracking-tightest2 max-w-xl">Settori che parlano la nostra lingua.</h2>
+      <p class="text-grey max-w-md">Dall'automotive al navale, affianchiamo realtà industriali con esigenze tecniche specifiche.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Automotive &amp; Testing</h3>
+        <p class="text-grey text-sm leading-relaxed">Componenti per linee di collaudo e banchi prova ad alta precisione.</p>
+      </div>
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Packaging</h3>
+        <p class="text-grey text-sm leading-relaxed">Ricambi e assistenza per linee di confezionamento e imballaggio automatizzato.</p>
+      </div>
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Impiantistica industriale</h3>
+        <p class="text-grey text-sm leading-relaxed">Supporto tecnico per system integrator e installatori di impianti.</p>
+      </div>
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Elettrotecnica &amp; Quadri</h3>
+        <p class="text-grey text-sm leading-relaxed">Componentistica per quadri elettrici e cabine di distribuzione.</p>
+      </div>
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Navale</h3>
+        <p class="text-grey text-sm leading-relaxed">Automazione e componenti certificati per applicazioni marine.</p>
+      </div>
+      <div class="reveal card-glow border border-white/8 rounded-2xl p-7">
+        <p class="text-teal text-xs tracking-widest uppercase font-semibold mb-4">Settore</p>
+        <h3 class="font-display font-semibold text-xl mb-2">Manifatturiero</h3>
+        <p class="text-grey text-sm leading-relaxed">Continuità produttiva grazie a disponibilità e consegne rapide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREA RISERVATA + PRENOTAZIONI TEASER -->
+<section class="bg-ink pb-24 lg:pb-32">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-5">
+
+    <a href="#prenotazioni" class="reveal group relative rounded-2xl overflow-hidden min-h-[420px] flex items-end p-9">
+      <img src="https://pikaso.cdnpk.net/private/production/4766800269/render.jpg?token=exp=1783296000~hmac=1188077a9f86ad2cb3162474acbbaae1fbe7725ca49355a17785e2bb548b98d4"
+           alt="Area prenotazioni WiAutomation" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
+      <div class="relative">
+        <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Area Prenotazioni</span>
+        <h3 class="font-display font-bold text-3xl mt-3 mb-3">Prenota assistenza e consulenza online.</h3>
+        <p class="text-mist/70 text-sm max-w-sm mb-5">Scegli data e orario per una consulenza tecnica o una richiesta di riparazione: nessuna attesa al telefono.</p>
+        <span class="inline-flex items-center gap-2 text-sm font-semibold text-mist group-hover:text-teal transition-colors">Vai alle prenotazioni <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+    <a href="#area-riservata" class="reveal group relative rounded-2xl overflow-hidden min-h-[420px] flex items-end p-9 grain-card border border-white/8">
+      <div class="relative">
+        <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Area Riservata</span>
+        <h3 class="font-display font-bold text-3xl mt-3 mb-3">Il tuo account, sempre a portata di mano.</h3>
+        <p class="text-mist/70 text-sm max-w-sm mb-5">Storico ordini, documentazione tecnica e stato delle richieste di assistenza in un unico spazio dedicato.</p>
+        <span class="inline-flex items-center gap-2 text-sm font-semibold text-mist group-hover:text-teal transition-colors">Accedi all'area riservata <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- NEWS / PARTNERSHIP -->
+<section class="bg-fog text-ink py-24 lg:py-32">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="reveal flex items-end justify-between mb-14">
+      <h2 class="font-display font-bold text-4xl lg:text-5xl tracking-tightest2">Novità e partnership.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="reveal bg-white border border-black/5 rounded-2xl p-7">
+        <p class="text-tealdim text-xs tracking-widest uppercase font-semibold mb-4">Partnership</p>
+        <h3 class="font-display font-semibold text-lg mb-2">Partner ufficiale Rittal</h3>
+        <p class="text-greydark text-sm leading-relaxed">Leader mondiale in sistemi di armadi industriali, distribuzione dell'energia e controllo climatico.</p>
+      </article>
+      <article class="reveal bg-white border border-black/5 rounded-2xl p-7">
+        <p class="text-tealdim text-xs tracking-widest uppercase font-semibold mb-4">Partnership</p>
+        <h3 class="font-display font-semibold text-lg mb-2">Partner ufficiale Teltonika Networks</h3>
+        <p class="text-greydark text-sm leading-relaxed">Dispositivi IoT per la connettività industriale, ora disponibili nel nostro catalogo.</p>
+      </article>
+      <article class="reveal bg-white border border-black/5 rounded-2xl p-7">
+        <p class="text-tealdim text-xs tracking-widest uppercase font-semibold mb-4">Partnership</p>
+        <h3 class="font-display font-semibold text-lg mb-2">Partner ufficiale Patlite</h3>
+        <p class="text-greydark text-sm leading-relaxed">Segnalatori visivi e acustici per l'automazione industriale, leader di settore.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINALE -->
+<section id="contatti" class="relative bg-ink py-24 lg:py-32 overflow-hidden">
+  <div class="absolute inset-0 flex items-center justify-center opacity-[0.15]">
+    <div class="noise-line w-full"></div>
+  </div>
+  <div class="relative max-w-[1440px] mx-auto px-6 lg:px-10 text-center">
+    <span class="reveal text-teal text-xs tracking-[0.3em] uppercase font-semibold">Parliamone</span>
+    <h2 class="reveal font-display font-bold text-4xl lg:text-6xl tracking-tightest2 mt-5 max-w-3xl mx-auto leading-[1.05]">
+      Preferisci una telefonata? Chiamaci, siamo qui.
+    </h2>
+    <p class="reveal text-grey max-w-lg mx-auto mt-6">
+      Il nostro team risponde direttamente alle tue domande su ricambi, assistenza e tempistiche di consegna.
+    </p>
+    <div class="reveal flex flex-wrap items-center justify-center gap-4 mt-10">
+      <a href="tel:+390287189214" class="btn-primary font-semibold px-8 py-4 rounded-full text-lg transition-colors">+39 02 8718 9214</a>
+      <a href="#prenotazioni" class="btn-outline font-semibold px-8 py-4 rounded-full transition-colors">Richiedi un preventivo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-navy border-t border-white/8 pt-20 pb-10">
+  <div class="max-w-[1440px] mx-auto px-6 lg:px-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-16">
+      <div class="lg:col-span-2">
+        <span class="font-display font-bold text-2xl">wi<span class="text-teal">.</span></span>
+        <p class="text-grey text-sm mt-5 max-w-xs leading-relaxed">Ricambi, assistenza e consulenza per l'automazione industriale e navale. Your Automation Specialist.</p>
+        <div class="flex gap-4 mt-6">
+          <a href="mailto:sales@wiautomation.com" class="text-grey hover:text-teal text-sm transition-colors">sales@wiautomation.com</a>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-grey mb-5">Azienda</p>
+        <ul class="space-y-3 text-sm text-mist/70">
+          <li><a href="#azienda" class="hover:text-teal transition-colors">Chi siamo</a></li>
+          <li><a href="#" class="hover:text-teal transition-colors">Mission &amp; Valori</a></li>
+          <li><a href="#" class="hover:text-teal transition-colors">Lavora con noi</a></li>
+          <li><a href="#" class="hover:text-teal transition-colors">Diventa fornitore</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-grey mb-5">Servizio clienti</p>
+        <ul class="space-y-3 text-sm text-mist/70">
+          <li><a href="#prenotazioni" class="hover:text-teal transition-colors">Prenotazioni</a></li>
+          <li><a href="#area-riservata" class="hover:text-teal transition-colors">Area riservata</a></li>
+          <li><a href="#" class="hover:text-teal transition-colors">Spedizione e consegna</a></li>
+          <li><a href="#" class="hover:text-teal transition-colors">Resi e rimborsi</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs tracking-widest uppercase text-grey mb-5">Contatti</p>
+        <ul class="space-y-3 text-sm text-mist/70">
+          <li><a href="tel:+390287189214" class="hover:text-teal transition-colors">+39 02 8718 9214</a></li>
+          <li>Via Filomarino III Traversa 13</li>
+          <li>80070 Monte di Procida, Napoli (IT)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/8 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-grey">
+      <p>© Parcop S.r.l. — WiAutomation 2026. Tutti i diritti riservati. P.IVA 08668021218</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-teal transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-teal transition-colors">Termini e condizioni</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ==================== /PAGE: HOME ==================== -->
+
+
+<!-- ======================= PAGE: AREA RISERVATA ======================= -->
+<div id="page-area-riservata" class="page hidden min-h-screen flex flex-col">
+  <header class="px-6 lg:px-10 h-20 flex items-center justify-between border-b border-white/8">
+    <a href="#" class="font-display font-bold text-2xl">wi<span class="text-teal">.</span></a>
+    <a href="#" class="text-sm text-grey hover:text-teal transition-colors">← Torna alla home</a>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-6 py-20">
+    <div class="w-full max-w-md">
+      <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Area Riservata</span>
+      <h1 class="font-display font-bold text-3xl lg:text-4xl mt-4 mb-3">Accedi al tuo account</h1>
+      <p class="text-grey text-sm mb-9 leading-relaxed">
+        Storico ordini, documentazione tecnica e richieste di assistenza in un unico spazio.
+        Questa sezione è in fase di attivazione: per accedere ora al tuo account, contatta il nostro team.
+      </p>
+
+      <form class="space-y-4" onsubmit="return false;">
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Email aziendale</label>
+          <input type="email" placeholder="nome@azienda.it" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" disabled>
+        </div>
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Password</label>
+          <input type="password" placeholder="••••••••" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" disabled>
+        </div>
+        <button class="btn-primary w-full font-semibold py-3.5 rounded-full mt-2 opacity-60 cursor-not-allowed" disabled>Accesso in attivazione</button>
+      </form>
+
+      <div class="mt-10 pt-8 border-t border-white/8 text-sm text-grey">
+        Non hai ancora un account? <a href="mailto:sales@wiautomation.com" class="text-teal hover:underline">Scrivici</a>
+        oppure chiama il <a href="tel:+390287189214" class="text-teal hover:underline">+39 02 8718 9214</a>.
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-grey py-8 border-t border-white/8">
+    © Parcop S.r.l. — WiAutomation 2026
+  </footer>
+</div>
+<!-- ==================== /PAGE: AREA RISERVATA ==================== -->
+
+
+<!-- ======================= PAGE: PRENOTAZIONI ======================= -->
+<div id="page-prenotazioni" class="page hidden min-h-screen flex flex-col">
+  <header class="px-6 lg:px-10 h-20 flex items-center justify-between border-b border-white/8">
+    <a href="#" class="font-display font-bold text-2xl">wi<span class="text-teal">.</span></a>
+    <a href="#" class="text-sm text-grey hover:text-teal transition-colors">← Torna alla home</a>
+  </header>
+
+  <main class="flex-1 px-6 py-16 lg:py-20">
+    <div class="max-w-3xl mx-auto">
+      <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Area Prenotazioni</span>
+      <h1 class="font-display font-bold text-3xl lg:text-4xl mt-4 mb-3">Prenota una consulenza o un intervento</h1>
+      <p class="text-grey text-sm mb-10 leading-relaxed max-w-xl">
+        Scegli il servizio, indica una preferenza di data e lasciaci un recapito: ti richiamiamo noi
+        per confermare l'appuntamento. Il sistema di prenotazione online è in fase di attivazione.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-3 mb-10">
+        <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Consulenza tecnica</button>
+        <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Richiesta riparazione</button>
+        <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Preventivo ricambi</button>
+      </div>
+
+      <form class="grid sm:grid-cols-2 gap-4" onsubmit="return false;">
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Nome e cognome</label>
+          <input type="text" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Mario Rossi">
+        </div>
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Azienda</label>
+          <input type="text" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Ragione sociale">
+        </div>
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Telefono</label>
+          <input type="tel" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="+39">
+        </div>
+        <div>
+          <label class="text-xs text-grey uppercase tracking-widest">Data preferita</label>
+          <input type="date" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-mist/80 focus:outline-none focus:border-teal transition-colors">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-xs text-grey uppercase tracking-widest">Note</label>
+          <textarea rows="3" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Descrivi brevemente la richiesta"></textarea>
+        </div>
+        <button class="btn-primary sm:col-span-2 font-semibold py-3.5 rounded-full mt-2 opacity-60 cursor-not-allowed" disabled>Invio prenotazioni in attivazione</button>
+      </form>
+
+      <div class="mt-10 pt-8 border-t border-white/8 text-sm text-grey">
+        Serve una risposta immediata? Chiama il <a href="tel:+390287189214" class="text-teal hover:underline">+39 02 8718 9214</a>
+        o scrivi a <a href="mailto:sales@wiautomation.com" class="text-teal hover:underline">sales@wiautomation.com</a>.
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-grey py-8 border-t border-white/8">
+    © Parcop S.r.l. — WiAutomation 2026
+  </footer>
+</div>
+<!-- ==================== /PAGE: PRENOTAZIONI ==================== -->
+
+
+<script>
+(function () {
+  "use strict";
+
+  var TITLES = {
+    "home": "WiAutomation | Your Automation Specialist",
+    "area-riservata": "Area Riservata | WiAutomation",
+    "prenotazioni": "Prenotazioni | WiAutomation"
+  };
+
+  function route() {
+    var hash = location.hash.replace("#", "");
+    var target = (hash === "area-riservata" || hash === "prenotazioni") ? hash : "home";
+
+    document.querySelectorAll(".page").forEach(function (p) { p.classList.add("hidden"); });
+    document.getElementById("page-" + target).classList.remove("hidden");
+    document.title = TITLES[target];
+
+    if (target === "home" && hash && hash !== "home") {
+      requestAnimationFrame(function () {
+        var el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "instant" in window ? "instant" : "auto" });
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("DOMContentLoaded", route);
+
+  // Sticky header state (home page only)
+  var header = document.getElementById("site-header");
+  function onScroll() {
+    if (!header) return;
+    if (window.scrollY > 40) {
+      header.classList.add("solid");
+    } else {
+      header.classList.remove("solid");
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu toggle
+  var menuBtn = document.getElementById("menu-btn");
+  var mobileMenu = document.getElementById("mobile-menu");
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", function () {
+      mobileMenu.classList.toggle("hidden");
+    });
+    mobileMenu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+  }
+
+  // Reveal on scroll
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry, i) {
+          if (entry.isIntersecting) {
+            setTimeout(function () {
+              entry.target.classList.add("in");
+            }, (i % 6) * 80);
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+    );
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

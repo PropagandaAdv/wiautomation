@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prenotazioni | WiAutomation</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#0A0E14', navy:'#0F1721', teal:'#00E5C7', mist:'#F5F7FA', grey:'#9BA3AF' },
+    fontFamily: { display:['"Space Grotesk"','sans-serif'], body:['"Inter"','sans-serif'] }
+  } } }
+</script>
+<style>
+  body{font-family:'Inter',sans-serif;background:#0A0E14;}
+  h1,h2,.font-display{font-family:'Space Grotesk',sans-serif;}
+  .btn-primary{background:#00E5C7;color:#0A0E14;}
+  .btn-primary:hover{background:#5CF3DE;}
+  .slot{transition:.2s ease;}
+  .slot:hover{border-color:#00E5C7;color:#00E5C7;}
+</style>
+</head>
+<body class="bg-ink text-mist min-h-screen flex flex-col">
+
+<header class="px-6 lg:px-10 h-20 flex items-center justify-between border-b border-white/8">
+  <a href="index.html" class="font-display font-bold text-2xl">wi<span class="text-teal">.</span></a>
+  <a href="index.html" class="text-sm text-grey hover:text-teal transition-colors">← Torna alla home</a>
+</header>
+
+<main class="flex-1 px-6 py-16 lg:py-20">
+  <div class="max-w-3xl mx-auto">
+    <span class="text-teal text-xs tracking-[0.3em] uppercase font-semibold">Area Prenotazioni</span>
+    <h1 class="font-display font-bold text-3xl lg:text-4xl mt-4 mb-3">Prenota una consulenza o un intervento</h1>
+    <p class="text-grey text-sm mb-10 leading-relaxed max-w-xl">
+      Scegli il servizio, indica una preferenza di data e lasciaci un recapito: ti richiamiamo noi
+      per confermare l'appuntamento. Il sistema di prenotazione online è in fase di attivazione.
+    </p>
+
+    <div class="grid sm:grid-cols-3 gap-3 mb-10">
+      <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Consulenza tecnica</button>
+      <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Richiesta riparazione</button>
+      <button type="button" class="slot border border-white/12 rounded-xl px-4 py-3 text-sm text-left">Preventivo ricambi</button>
+    </div>
+
+    <form class="grid sm:grid-cols-2 gap-4" onsubmit="return false;">
+      <div>
+        <label class="text-xs text-grey uppercase tracking-widest">Nome e cognome</label>
+        <input type="text" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Mario Rossi">
+      </div>
+      <div>
+        <label class="text-xs text-grey uppercase tracking-widest">Azienda</label>
+        <input type="text" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Ragione sociale">
+      </div>
+      <div>
+        <label class="text-xs text-grey uppercase tracking-widest">Telefono</label>
+        <input type="tel" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="+39">
+      </div>
+      <div>
+        <label class="text-xs text-grey uppercase tracking-widest">Data preferita</label>
+        <input type="date" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-mist/80 focus:outline-none focus:border-teal transition-colors">
+      </div>
+      <div class="sm:col-span-2">
+        <label class="text-xs text-grey uppercase tracking-widest">Note</label>
+        <textarea rows="3" class="w-full mt-2 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-grey/60 focus:outline-none focus:border-teal transition-colors" placeholder="Descrivi brevemente la richiesta"></textarea>
+      </div>
+      <button class="btn-primary sm:col-span-2 font-semibold py-3.5 rounded-full mt-2 opacity-60 cursor-not-allowed" disabled>Invio prenotazioni in attivazione</button>
+    </form>
+
+    <div class="mt-10 pt-8 border-t border-white/8 text-sm text-grey">
+      Serve una risposta immediata? Chiama il <a href="tel:+390287189214" class="text-teal hover:underline">+39 02 8718 9214</a>
+      o scrivi a <a href="mailto:sales@wiautomation.com" class="text-teal hover:underline">sales@wiautomation.com</a>.
+    </div>
+  </div>
+</main>
+
+<footer class="text-center text-xs text-grey py-8 border-t border-white/8">
+  © Parcop S.r.l. — WiAutomation 2026
+</footer>
+</body>
+</html>
